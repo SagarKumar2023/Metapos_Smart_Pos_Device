@@ -28,388 +28,508 @@ class _BusinessCodeLoginScreenState extends State<BusinessCodeLoginScreen> {
   @override
   Widget build(BuildContext context) {
     final double width = screenWidth(context);
+    final bool isMobileOrTablet = width < 900;
+
     return Scaffold(
-      backgroundColor: ColorUtils.scaffoldBg,
-      body: Row(
-        children: [
-          // Left Sidebar Promo Layout Panel
-          Expanded(
-            flex: 3,
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    ColorUtils.sidebarGradientStart,
-                    ColorUtils.sidebarGradientEnd,
-                  ],
-                ),
-              ),
-              padding: EdgeInsets.symmetric(
-                horizontal: (width * 0.025) > 40.0 ? 40.0 : (width * 0.025),
-                vertical: 60.0,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Branding Asset Identity Block
-                  Center(
-                    child: Container(
-                      height: 100,
-                      alignment: Alignment.centerLeft,
-                      child: Image.asset(
-                        ImageUtils.MetaposLogoLight,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: ColorUtils.primaryAccent.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: const Icon(
-                              Icons.storefront_rounded,
-                              color: ColorUtils.primaryAccent,
-                              size: 36,
-                            ),
-                          );
-                        },
-                      ),
+      backgroundColor: ColorUtils.background,
+      body: SafeArea(
+        top: isMobileOrTablet,
+        bottom: isMobileOrTablet,
+        child: Row(
+          children: [
+            // Left Sidebar Promo Layout Panel
+            if (!isMobileOrTablet)
+              // // text color should be display properly
+              // Expanded(
+              //   flex: 3,
+              //   child: Container(
+              //     decoration: const BoxDecoration(
+              //       gradient: LinearGradient(
+              //         begin: Alignment.topLeft,
+              //         end: Alignment.bottomRight,
+              //         colors: [
+              //           ColorUtils.primary,
+              //           ColorUtils.primary, // Using primary since primaryAccent is unavailable
+              //         ],
+              //       ),
+              //     ),
+              //     padding: EdgeInsets.symmetric(
+              //       horizontal: (width * 0.025) > 40.0 ? 40.0 : (width * 0.025),
+              //       vertical: 60.0,
+              //     ),
+              //     child: Column(
+              //       crossAxisAlignment: CrossAxisAlignment.start,
+              //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //       children: [
+              //         // Branding Asset Identity Block
+              //         Center(
+              //           child: Container(
+              //             height: 100,
+              //             alignment: Alignment.centerLeft,
+              //             child: Image.asset(
+              //               ImageUtils.MetaposLogoLight,
+              //               fit: BoxFit.contain,
+              //               errorBuilder: (context, error, stackTrace) {
+              //                 return Container(
+              //                   padding: const EdgeInsets.all(12),
+              //                   decoration: BoxDecoration(
+              //                     color: ColorUtils.surface.withOpacity(0.1),
+              //                     borderRadius: BorderRadius.circular(16),
+              //                   ),
+              //                   child: const Icon(
+              //                     Icons.storefront_rounded,
+              //                     color: ColorUtils.surface,
+              //                     size: 36,
+              //                   ),
+              //                 );
+              //               },
+              //             ),
+              //           ),
+              //         ),
+              //
+              //         // Promotional Narrative Copy
+              //         Column(
+              //           crossAxisAlignment: CrossAxisAlignment.start,
+              //           children: [
+              //             Container(
+              //               width: 40,
+              //               height: 4,
+              //               color: ColorUtils.surface,
+              //             ),
+              //             const SizedBox(height: 24),
+              //             const TextWidget(
+              //               text: 'Welcome to',
+              //               textColor: ColorUtils.textSecondary,
+              //               fontSize: 16,
+              //               fontWeight: FontWeight.w400,
+              //             ),
+              //             const SizedBox(height: 8),
+              //             const TextWidget(
+              //               text: 'Smart & Fully\nIntegrated',
+              //               textColor: ColorUtils.textPrimary,
+              //               fontSize: 32,
+              //               fontWeight: FontWeight.bold,
+              //               height: 1.2,
+              //             ),
+              //             const SizedBox(height: 16),
+              //             const TextWidget(
+              //               text: 'Cloud-based order\nmanagement solution.',
+              //               textColor: ColorUtils.textSecondary,
+              //               fontSize: 16,
+              //               height: 1.4,
+              //             ),
+              //           ],
+              //         ),
+              //
+              //         // Legal Footer Row
+              //         const Wrap(
+              //           crossAxisAlignment: WrapCrossAlignment.center,
+              //           children: [
+              //             TextWidget(
+              //               text: '© 2024 ',
+              //               textColor: ColorUtils.textSecondary,
+              //               fontSize: 12,
+              //             ),
+              //             TextWidget(
+              //               text: 'MetaPos',
+              //               textColor: ColorUtils.surface,
+              //               fontSize: 12,
+              //               fontWeight: FontWeight.bold,
+              //             ),
+              //             TextWidget(
+              //               text: '. All rights reserved.',
+              //               textColor: ColorUtils.textSecondary,
+              //               fontSize: 12,
+              //             ),
+              //           ],
+              //         )
+              //       ],
+              //     ),
+              //   ),
+              // ),
+
+              Expanded(
+                flex: 3,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    // gradient: LinearGradient(
+                    //   begin: Alignment.topLeft,
+                    //   end: Alignment.bottomRight,
+                    //   colors: [
+                    //     ColorUtils.primary,
+                    //     ColorUtils.primaryLight, // Added variation for better look
+                    //   ],
+                    // ),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        ColorUtils.primary,
+                        ColorUtils.primary, // Using primary since primaryAccent is unavailable
+                      ],
                     ),
                   ),
-
-                  // Promotional Narrative Copy
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 4,
-                        color: ColorUtils.primaryAccent,
-                      ),
-                      const SizedBox(height: 24),
-                      const TextWidget(
-                        text: 'Welcome to',
-                        textColor: ColorUtils.textWhite70,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      const SizedBox(height: 8),
-                      const TextWidget(
-                        text: 'Smart & Fully\nIntegrated',
-                        textColor: ColorUtils.textWhite,
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        height: 1.2,
-                      ),
-                      const SizedBox(height: 16),
-                      const TextWidget(
-                        text: 'Cloud-based order\nmanagement solution.',
-                        textColor: ColorUtils.textSlateLight,
-                        fontSize: 16,
-                        height: 1.4,
-                      ),
-                    ],
-                  ),
-
-                  // Legal Footer Row
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      const TextWidget(
-                        text: '© 2024 ',
-                        textColor: ColorUtils.textSlateDark,
-                        fontSize: 12,
-                      ),
-                      const TextWidget(
-                        text: 'MetaPos',
-                        textColor: ColorUtils.primaryAccent,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      const TextWidget(
-                        text: '. All rights reserved.',
-                        textColor: ColorUtils.textSlateDark,
-                        fontSize: 12,
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ),
-
-          // Right Form Core Canvas Section
-          Expanded(
-            flex: 7,
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.all(40.0),
-              child: SingleChildScrollView(
-                child: Container(
-                  constraints: const BoxConstraints(maxWidth: 550),
-                  decoration: BoxDecoration(
-                    color: ColorUtils.cardBg,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: ColorUtils.black.withOpacity(0.02),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
+                  padding: EdgeInsets.symmetric(
+                    horizontal: (width * 0.025) > 40.0 ? 40.0 : (width * 0.025),
+                    vertical: 60.0,
                   ),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(40.0, 40.0, 40.0, 30.0),
-                        child: Column(
-                          children: [
-                            // Circular Emblem Asset Badge
-                            Container(
-                              width: 70,
-                              height: 70,
-                              padding: const EdgeInsets.all(16),
-                              decoration: const BoxDecoration(
-                                color: ColorUtils.badgeBg,
-                                shape: BoxShape.circle,
-                              ),
-                              alignment: Alignment.center,
-                              child: Image.asset(
-                                ImageUtils.MetaposLogoLightM,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-
-                            // Headline Group
-                            const Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                TextWidget(
-                                  text: "Let's ",
-                                  textColor: ColorUtils.textNavy,
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.bold,
+                      // Branding Asset
+                      Center(
+                        child: Container(
+                          height: 100,
+                          alignment: Alignment.centerLeft,
+                          child: Image.asset(
+                            ImageUtils.MetaposLogoLight,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(16),
                                 ),
-                                TextWidget(
-                                  text: 'Get Started',
-                                  textColor: ColorUtils.primaryAccent,
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.bold,
+                                child: const Icon(
+                                  Icons.storefront_rounded,
+                                  color: Colors.white,
+                                  size: 36,
                                 ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            const TextWidget(
-                              text: 'Enter your business code to continue',
-                              textColor: ColorUtils.textGreyMuted,
-                              fontSize: 14,
-                            ),
-                            const SizedBox(height: 32),
-
-                            // Input Layout Module containing custom TextFieldWidget
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    TextWidget(
-                                      text: 'Business Code',
-                                      textColor: ColorUtils.textNavy,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    TextWidget(
-                                      text: ' *',
-                                      textColor: ColorUtils.primaryAccent,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                TextFieldWidget(
-                                  controller: _businessCodeController,
-                                  borderRadius: 8.0,
-                                  hintText: 'Enter your business code',
-                                  hintTextColor: ColorUtils.textGreyLight,
-                                  labelTextColor: ColorUtils.textNavy,
-                                  enableBorderColor: ColorUtils.borderLight,
-                                  focusBorderColor: ColorUtils.primaryAccent,
-                                  fillColor: ColorUtils.cardBg,
-                                  preFixIcon: const Icon(
-                                    Icons.language,
-                                    color: ColorUtils.textGreyMuted,
-                                    size: 20,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            const Align(
-                              alignment: Alignment.centerLeft,
-                              child: TextWidget(
-                                text: 'Your business code is provided by your administrator.',
-                                textColor: ColorUtils.textGreyLight,
-                                fontSize: 12,
-                              ),
-                            ),
-                            const SizedBox(height: 32),
-
-
-                            Container(
-                              width: double.infinity,
-                              height: 52,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    ColorUtils.btnGradientStart,
-                                    ColorUtils.btnGradientEnd,
-                                  ],
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
-                                ),
-                              ),
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  final String inputCode = _businessCodeController.text.trim();
-
-                                  if (inputCode.isEmpty) {
-                                    // Validation Layer 1: Empty Field Error Block
-                                    showGeneralDialog(
-                                      context: context,
-                                      barrierDismissible: false,
-                                      barrierColor: Colors.black.withOpacity(0.2),
-                                      transitionDuration: const Duration(milliseconds: 200),
-                                      pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
-                                      transitionBuilder: (context, anim1, anim2, child) {
-                                        return FadeTransition(
-                                          opacity: anim1,
-                                          child: ScaleTransition(
-                                            scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-                                              CurvedAnimation(parent: anim1, curve: Curves.easeOutCubic),
-                                            ),
-                                            child: const ErrorDialog(
-                                              alertName: "Authentication Failed",
-                                              alertMessage: "Business code cannot be empty. Please enter your workspace identity token.",
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    );
-                                  } else if (inputCode == "pizzadev") {
-                                    // Validation Layer 2: Authentication Success Block
-
-                                    // 1. Instantly request the platform framework to hide the keyboard
-                                    FocusScope.of(context).unfocus();
-
-                                    // 2. Allow a brief micro-delay for the keyboard slide-down animation to finish cleanly
-                                    Future.delayed(const Duration(milliseconds: 120), () {
-                                      if (!mounted) return; // Guard safety clause
-
-                                      // 3. Clear auth stack history and route over safely
-                                      Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(builder: (context) => const ManagerLoginScreen()),
-                                      );
-                                    });
-                                  } else {
-                                    // Validation Layer 3: Incorrect Credential Key Error Block
-                                    showGeneralDialog(
-                                      context: context,
-                                      barrierDismissible: false,
-                                      barrierColor: Colors.black.withOpacity(0.2),
-                                      transitionDuration: const Duration(milliseconds: 200),
-                                      pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
-                                      transitionBuilder: (context, anim1, anim2, child) {
-                                        return FadeTransition(
-                                          opacity: anim1,
-                                          child: ScaleTransition(
-                                            scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-                                              CurvedAnimation(parent: anim1, curve: Curves.easeOutCubic),
-                                            ),
-                                            child: const ErrorDialog(
-                                              alertName: "Invalid Business Code",
-                                              alertMessage: "The business identity token you entered is incorrect. Please verify and try again.",
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    );
-                                  }
-
-                                  debugPrint("Submitted Business Code Verification Check: $inputCode");
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.transparent,
-                                  shadowColor: Colors.transparent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                ),
-                                child: const Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(Icons.arrow_forward, color: ColorUtils.textWhite, size: 20),
-                                    SizedBox(width: 10),
-                                    TextWidget(
-                                      text: 'Proceed',
-                                      textColor: ColorUtils.textWhite,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
+                              );
+                            },
+                          ),
                         ),
                       ),
 
-                      // Lower Horizontal Marketing Status Ribbon
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: ColorUtils.footerBandBg,
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(16),
-                            bottomRight: Radius.circular(16),
+                      // Promotional Narrative Copy
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Container(
+                          //   width: 40,
+                          //   height: 4,
+                          //   color: ColorUtils.secondary, // Use accent color for the line
+                          // ),
+                          const SizedBox(height: 24),
+                          TextWidget(
+                            text: 'Welcome to',
+                            // FIX: Use white with opacity on dark backgrounds
+                            textColor: Colors.white.withOpacity(0.7),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                           ),
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 16.0),
-                        child: const Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            FeatureItem(
-                              icon: Icons.security_outlined,
-                              title: 'Secure',
-                              subtitle: 'Data Protection',
-                            ),
-                            FeatureItem(
-                              icon: Icons.cloud_queue,
-                              title: 'Cloud',
-                              subtitle: 'Powered',
-                            ),
-                            FeatureItem(
-                              icon: Icons.flash_on_outlined,
-                              title: 'Fast &',
-                              subtitle: 'Reliable',
-                            ),
-                          ],
-                        ),
+                          const SizedBox(height: 8),
+                          const TextWidget(
+                            text: 'Smart & Fully\nIntegrated',
+                            // FIX: Use pure white for headings on dark backgrounds
+                            textColor: Colors.white,
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                            height: 1.2,
+                          ),
+                          const SizedBox(height: 16),
+                          TextWidget(
+                            text: 'Cloud-based order\nmanagement solution.',
+                            // FIX: Use white with opacity
+                            textColor: Colors.white.withOpacity(0.7),
+                            fontSize: 16,
+                            height: 1.4,
+                          ),
+                        ],
+                      ),
+
+                      // Legal Footer Row
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          TextWidget(
+                            text: '© 2024 ',
+                            textColor: Colors.white.withOpacity(0.5),
+                            fontSize: 12,
+                          ),
+                          const TextWidget(
+                            text: 'MetaPos',
+                            textColor: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          TextWidget(
+                            text: '. All rights reserved.',
+                            textColor: Colors.white.withOpacity(0.5),
+                            fontSize: 12,
+                          ),
+                        ],
                       )
                     ],
                   ),
                 ),
               ),
+
+            // Right Form Core Canvas Section
+            Expanded(
+              flex: isMobileOrTablet ? 10 : 7,
+              child: Container(
+                alignment: Alignment.center,
+                padding: EdgeInsets.all(isMobileOrTablet ? 16.0 : 40.0),
+                child: SingleChildScrollView(
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 500),
+                    decoration: BoxDecoration(
+                      color: ColorUtils.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: ColorUtils.textPrimary.withOpacity(0.04),
+                          blurRadius: 24,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(isMobileOrTablet ? 24.0 : 40.0),
+                          child: Column(
+                            children: [
+                              // Circular Emblem Asset Badge
+                              Container(
+                                width: 70,
+                                height: 70,
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: ColorUtils.border.withOpacity(0.2),
+                                  shape: BoxShape.circle,
+                                ),
+                                alignment: Alignment.center,
+                                child: Image.asset(
+                                  ImageUtils.MetaposLogoLightM,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                              const SizedBox(height: 24),
+
+                              // Headline Group
+                              const Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  TextWidget(
+                                    text: "Let's ",
+                                    textColor: ColorUtils.textPrimary,
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  TextWidget(
+                                    text: 'Get Started',
+                                    textColor: ColorUtils.primary,
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              const TextWidget(
+                                text: 'Enter your business code to continue',
+                                textColor: ColorUtils.textSecondary,
+                                fontSize: 14,
+                              ),
+                              const SizedBox(height: 32),
+
+                              // Input Layout Module containing custom TextFieldWidget
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      TextWidget(
+                                        text: 'Business Code',
+                                        textColor: ColorUtils.textPrimary,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      TextWidget(
+                                        text: ' *',
+                                        textColor: ColorUtils.error,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  TextFieldWidget(
+                                    controller: _businessCodeController,
+                                    borderRadius: 8.0,
+                                    hintText: 'Enter your business code',
+                                    hintTextColor: ColorUtils.textSecondary,
+                                    labelTextColor: ColorUtils.textPrimary,
+                                    enableBorderColor: ColorUtils.border,
+                                    focusBorderColor: ColorUtils.primary,
+                                    fillColor: ColorUtils.background,
+                                    preFixIcon: const Icon(
+                                      Icons.language,
+                                      color: ColorUtils.textSecondary,
+                                      size: 20,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              const Align(
+                                alignment: Alignment.centerLeft,
+                                child: TextWidget(
+                                  text: 'Your business code is provided by your administrator.',
+                                  textColor: ColorUtils.textSecondary,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              const SizedBox(height: 32),
+
+                              // Submit Action Layer Button
+                              Container(
+                                width: double.infinity,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      ColorUtils.primary,
+                                      ColorUtils.primary,
+                                    ],
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
+                                  ),
+                                ),
+                                child: ElevatedButton(
+                                  onPressed: () {
+                                    final String inputCode = _businessCodeController.text.trim();
+
+                                    if (inputCode.isEmpty) {
+                                      showGeneralDialog(
+                                        context: context,
+                                        barrierDismissible: false,
+                                        barrierColor: ColorUtils.textPrimary.withOpacity(0.2),
+                                        transitionDuration: const Duration(milliseconds: 200),
+                                        pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
+                                        transitionBuilder: (context, anim1, anim2, child) {
+                                          return FadeTransition(
+                                            opacity: anim1,
+                                            child: ScaleTransition(
+                                              scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+                                                CurvedAnimation(parent: anim1, curve: Curves.easeOutCubic),
+                                              ),
+                                              child: const ErrorDialog(
+                                                alertName: "Authentication Failed",
+                                                alertMessage: "Business code cannot be empty. Please enter your workspace identity token.",
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    } else if (inputCode == "pizzadev") {
+                                      FocusScope.of(context).unfocus();
+
+                                      Future.delayed(const Duration(milliseconds: 120), () {
+                                        if (!mounted) return;
+
+                                        Navigator.pushReplacement(
+                                          context,
+                                          MaterialPageRoute(builder: (context) => const ManagerLoginScreen()),
+                                        );
+                                      });
+                                    } else {
+                                      showGeneralDialog(
+                                        context: context,
+                                        barrierDismissible: false,
+                                        barrierColor: ColorUtils.textPrimary.withOpacity(0.2),
+                                        transitionDuration: const Duration(milliseconds: 200),
+                                        pageBuilder: (context, anim1, anim2) => const SizedBox.shrink(),
+                                        transitionBuilder: (context, anim1, anim2, child) {
+                                          return FadeTransition(
+                                            opacity: anim1,
+                                            child: ScaleTransition(
+                                              scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+                                                CurvedAnimation(parent: anim1, curve: Curves.easeOutCubic),
+                                              ),
+                                              child: const ErrorDialog(
+                                                alertName: "Invalid Business Code",
+                                                alertMessage: "The business identity token you entered is incorrect. Please verify and try again.",
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    }
+
+                                    debugPrint("Submitted Business Code Verification Check: $inputCode");
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.transparent,
+                                    shadowColor: Colors.transparent,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  child: const Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(Icons.arrow_forward, color: ColorUtils.surface, size: 20),
+                                      SizedBox(width: 10),
+                                      TextWidget(
+                                        text: 'Proceed',
+                                        textColor: ColorUtils.surface,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Lower Horizontal Marketing Status Ribbon
+                        Container(
+                          decoration: BoxDecoration(
+                            color: ColorUtils.border.withOpacity(0.1),
+                            borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(16),
+                              bottomRight: Radius.circular(16),
+                            ),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 16.0),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              FeatureItem(
+                                icon: Icons.security_outlined,
+                                title: 'Secure',
+                                subtitle: 'Data Protection',
+                              ),
+                              FeatureItem(
+                                icon: Icons.cloud_queue,
+                                title: 'Cloud',
+                                subtitle: 'Powered',
+                              ),
+                              FeatureItem(
+                                icon: Icons.flash_on_outlined,
+                                title: 'Fast &',
+                                subtitle: 'Reliable',
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

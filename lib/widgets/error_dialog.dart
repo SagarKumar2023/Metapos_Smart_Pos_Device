@@ -56,17 +56,17 @@ class _ErrorDialogState extends State<ErrorDialog> with SingleTickerProviderStat
         child: Container(
           constraints: const BoxConstraints(maxWidth: 420),
           decoration: BoxDecoration(
-            // 💡 ENHANCEMENT 1: Crisp pure white background surface for clarity
-            color: ColorUtils.cardBg,
+            // Replaced non-existent cardBg with surface color
+            color: ColorUtils.surface,
             borderRadius: BorderRadius.circular(16),
-            // Precise minimal border boundary using standard token colors
+            // Replaced borderLight with explicit design token border color
             border: Border.all(
-              color: ColorUtils.borderLight,
+              color: ColorUtils.border,
               width: 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: ColorUtils.textNavy.withOpacity(0.08),
+                color: ColorUtils.textPrimary.withOpacity(0.08),
                 blurRadius: 24,
                 offset: const Offset(0, 12),
               ),
@@ -84,7 +84,7 @@ class _ErrorDialogState extends State<ErrorDialog> with SingleTickerProviderStat
                       // 1. LEFT SIDE: Structural Micro-Accent Bar Indicator
                       Container(
                         width: 5,
-                        color: ColorUtils.primaryAccent,
+                        color: ColorUtils.error,
                       ),
 
                       // 2. MIDDLE CONTENT: Asymmetric Information Frame
@@ -98,12 +98,12 @@ class _ErrorDialogState extends State<ErrorDialog> with SingleTickerProviderStat
                               Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: ColorUtils.primaryAccent.withOpacity(0.08),
+                                  color: ColorUtils.error.withOpacity(0.08),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Icon(
                                   Icons.error_outline_rounded,
-                                  color: ColorUtils.primaryAccent,
+                                  color: ColorUtils.error,
                                   size: 22,
                                 ),
                               ),
@@ -115,21 +115,19 @@ class _ErrorDialogState extends State<ErrorDialog> with SingleTickerProviderStat
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // 💡 ENHANCEMENT 2: Readable, authoritative bold category label
                                     TextWidget(
                                       text: widget.alertName.toUpperCase(),
                                       fontSize: 11,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 1.1,
-                                      textColor: ColorUtils.primaryAccent,
+                                      textColor: ColorUtils.error,
                                     ),
                                     const SizedBox(height: 4),
-                                    // 💡 ENHANCEMENT 3: Premium high-contrast text color choice
                                     TextWidget(
                                       text: widget.alertMessage,
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
-                                      textColor: ColorUtils.textNavy,
+                                      textColor: ColorUtils.textPrimary,
                                     ),
                                   ],
                                 ),
@@ -146,9 +144,8 @@ class _ErrorDialogState extends State<ErrorDialog> with SingleTickerProviderStat
                           child: IconButton(
                             onPressed: () => Navigator.of(context).pop(),
                             icon: const Icon(Icons.close_rounded, size: 18),
-                            // 💡 ENHANCEMENT 4: Styled cleanly using Slate tokens to avoid harsh black color matching
-                            color: ColorUtils.textGreyLight,
-                            hoverColor: ColorUtils.primaryAccent.withOpacity(0.05),
+                            color: ColorUtils.textSecondary,
+                            hoverColor: ColorUtils.error.withOpacity(0.05),
                             splashRadius: 18,
                           ),
                         ),
@@ -165,7 +162,7 @@ class _ErrorDialogState extends State<ErrorDialog> with SingleTickerProviderStat
                       value: 1.0 - _progressController.value,
                       minHeight: 2.5,
                       backgroundColor: Colors.transparent,
-                      valueColor: const AlwaysStoppedAnimation<Color>(ColorUtils.primaryAccent),
+                      valueColor: const AlwaysStoppedAnimation<Color>(ColorUtils.error),
                     );
                   },
                 ),
